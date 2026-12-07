@@ -24,15 +24,22 @@
 | 文件 | 大小 | sha256 |
 | --- | --- | --- |
 | `sm-df4ddb1e.exe`（0.1.25） | 3,545,088 B（3.38 MB） | `df4ddb1e8749513c1aea08a883fa3d0b758ed5d58683697be0f2f0a2f3f70302` |
+| `SENTINEL-MIN-0.1.25.zip`（0.1.25 · Forge 用） | 166,346 B（162 KB） | `8f0b2491465d13955f176bf05a2b168267eded6681fdaebf28e19f26bff60793` |
 | `sm-61023ac7.exe`（0.1.16） | 3,089,408 B（2.95 MB） | `61023ac7e584eb8692ebd8ea52dbb1b30dee10be1dc2d20beaf3968531758486` |
 | `sm-b3af5665.exe`（0.1.15） | 3,082,240 B（2.94 MB） | `b3af5665dd17f0dc85618d6bc3148f98cb12931a5c2a64fee67b96fe8104f918` |
 | `sm-ef3bcd9e.exe`（0.1.12） | 3,076,096 B（2.93 MB） | `ef3bcd9e7d861e4bbc49c51c209e7dfc190a4aab08a9394fda0c481ec82bbb7b` |
 | `sm-e18d4f9f.exe`（0.1.0） | 3,065,856 B（2.92 MB） | `e18d4f9ffd15d85c1fab4af9cd4e553031d5d43309c7655cda2b7e6b9ffd40dd` |
 
-下载地址（Release `min-0.1.25`，id `471985398`，已上传 `sm-df4ddb1e.exe`，2026-12-07 16:21 发布）：
+下载地址（Release `min-0.1.25`，id `471985398`，2026-12-07 发布；两个资产：安装器 exe 与 Forge 用 mod 包 zip）：
 
-- 直连：`https://github.com/65tiankehan/SENTINEL-Min-Dist/releases/download/min-0.1.25/sm-df4ddb1e.exe`
-- 镜像：`https://gh-proxy.com/https://github.com/65tiankehan/SENTINEL-Min-Dist/releases/download/min-0.1.25/sm-df4ddb1e.exe`
+- 安装器 · 直连：`https://github.com/65tiankehan/SENTINEL-Min-Dist/releases/download/min-0.1.25/sm-df4ddb1e.exe`
+- 安装器 · 镜像：`https://gh-proxy.com/https://github.com/65tiankehan/SENTINEL-Min-Dist/releases/download/min-0.1.25/sm-df4ddb1e.exe`
+- Mod 包 · 直连：`https://github.com/65tiankehan/SENTINEL-Min-Dist/releases/download/min-0.1.25/SENTINEL-MIN-0.1.25.zip`
+- Mod 包 · 镜像：`https://gh-proxy.com/https://github.com/65tiankehan/SENTINEL-Min-Dist/releases/download/min-0.1.25/SENTINEL-MIN-0.1.25.zip`
+
+> **两个资产的区别**：`sm-df4ddb1e.exe` 是安装器（双击安装，会写 `BepInEx/plugins/SENTINEL.Min` 与 `SPT_Runtime/user/mods/SENTINEL.Min.Server`）；`SENTINEL-MIN-0.1.25.zip` 是从**这个 exe 内嵌 payload 里原样抠出来**的 mod 包，根目录即游戏目录结构，给 SPT Forge 自动安装或手动解压用。两者内容逐字节一致，只有打包层级不同——这也是为什么不要拿「重新编译的 dll」去发 Forge：本工程构建非确定性，同尺寸不同哈希，两边会永远对不上账。
+>
+> zip 内清单：`BepInEx/plugins/SENTINEL.Min/{SENTINEL.Min.dll 241,664 · SENTINEL.Min.pdb 78,988}` + `SPT_Runtime/user/mods/SENTINEL.Min.Server/{SENTINEL.Min.Server.dll 29,184 · package.json 187}`。
 
 上一版（Release `min-0.1.16`，id `453796941`，`sm-61023ac7.exe` 3,089,408 B）保留可回滚：
 
@@ -50,15 +57,20 @@
 ## 校验示例
 
 ```powershell
+# 安装器
 Get-FileHash .\sm-df4ddb1e.exe -Algorithm SHA256
 # 应为 DF4DDB1E8749513C1AEA08A883FA3D0B758ED5D58683697BE0F2F0A2F3F70302
+
+# Forge 用 mod 包
+Get-FileHash .\SENTINEL-MIN-0.1.25.zip -Algorithm SHA256
+# 应为 8F0B2491465D13955F176BF05A2B168267EDED6681FDAEBF28E19F26BFF60793
 ```
 
 ## 已发布记录
 
 | 版本 | Release | id | 资产 | 复核 |
 | --- | --- | --- | --- | --- |
-| 0.1.25 | `min-0.1.25` | `471985398` | `sm-df4ddb1e.exe` 3,545,088 B | GitHub 侧 `digest=sha256:df4ddb1e…0302` 与本机一致 |
+| 0.1.25 | `min-0.1.25` | `471985398` | `sm-df4ddb1e.exe` 3,545,088 B ＋ `SENTINEL-MIN-0.1.25.zip` 166,346 B | 两个资产 GitHub 侧 `digest` 均与本机一致；直连与 `gh-proxy.com` 镜像均 `200`，长度 3,545,088 / 166,346 |
 | 0.1.16 | `min-0.1.16` | `453796941` | `sm-61023ac7.exe` 3,089,408 B | GitHub 侧 `digest=sha256:61023ac7…8486` 与本机一致；直连与 `gh-proxy.com` 镜像均 `200`、长度 3,089,408 |
 | 0.1.15 | `min-0.1.15` | `447239347` | `sm-b3af5665.exe` 3,082,240 B | GitHub 侧 `digest=sha256:b3af5665…f918` 与本机哈希一致；镜像 `gh-proxy.com` `200` 且长度 3,082,240 |
 | 0.1.12 | `min-0.1.12` | `447154484` | `sm-ef3bcd9e.exe` 3,076,096 B | GitHub 侧 `digest=sha256:ef3bcd9e…bb7b` 与本机哈希一致；镜像 `gh-proxy.com` `200` 且长度 3,076,096 |
